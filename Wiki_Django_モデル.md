@@ -42,6 +42,10 @@ class Book(models.Model):
 | CharField | varchar(n) | - | - | - | - | 固定長文字列 |
 | TextField | text | - | - | - | - | 可変長文字列 |
 | EmailField | varchar(254) | - | - | - | - | メールアドレス |
+| IntegerField | integer | - | - | - | - | int型 |
+| DateField | date | - | - | - | - | datetime.date型 |
+| DateTimeField | datetime | - | - | - | - | datetime型 |
+| FileField | varchar(100) | - | - | - | - | メディアファイル |
 
 
 
