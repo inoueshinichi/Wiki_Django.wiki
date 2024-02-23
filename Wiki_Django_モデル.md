@@ -136,4 +136,24 @@ class BookStock(models.Model):
 ```
 
 ## ForeignKeyの定義
-+ 
++ 「多」側にdjango.db.models.ForeignKeyのフィールドをもたせる
+
+```
+from django.db import models
+
+class Publisher(models.Model):
+  # 出版社モデル
+  class Meta:
+    db_table = 'publisher'
+
+  name = models.CharField(verbose_name='出版社名', mex_length=255)
+
+
+class Book(models.Model):
+  # 本
+  class Meta:
+    db_table = 'book'
+
+  title = models.CharField(verbose_name='タイトル', max_length=255)
+  publisher = models.ForeignKey(Publisher, verbose_name='出版社', on_delete=models.PROTECT)
+```
