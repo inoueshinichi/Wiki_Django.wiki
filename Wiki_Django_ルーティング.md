@@ -42,11 +42,6 @@ app_name = "APP_NAME"
 urlspattern = [
   path("", views.IndexView.as_views(), name="index"), # ビューに対応するhtmlファイルの名前
   path("inquiry/", views.InquiryView.as_views(), name="inquiry"),
-  path('diary-list/', views.DiaryListView.as_view(), name="diary_list"),
-  path('diary-detail/<int:pk>/', views.DiaryDetailView.as_view(), name="diary_detail"),
-  path('diary-create/', views.DiaryCreateView.as_view(), name='diary_create'),
-  path('diary-update/<int:pk>/', views.DiaryUpdateView.as_view(), name="diary_update"),
-  path('diary-delete/<int:pk>/', views.DiaryDeleteView.as_view(), name="diary_delete"),
 ]
 
 ```
@@ -90,37 +85,6 @@ class InquiryView(generic.FormView):
     messages.success(self.request, 'メッセージを送信しました')
     logger.info('Inquiry sent by {}'.format(form.cleaned_data['name'])) # フォームバリデーションを通過した変数を取得する
     return super().form_valid(form)
-
-  def send_email(self):
-    # メールを送信する
-    name = self.cleaned_data['name']
-    email = self.cleaned_data['email']
-    title = self.cleaned_data['title']
-    message = self.cleaned_data['message']
-    
-    subject = 'お問い合わせ {}'.format(title)
-    message = '送信者名: {0}\n メールアドレス: {1}\n メッセージ:\n{2}'
-               .format(name, email, message)
-    
-    from_email = 'xxx.@gmail.com'
-    to_list = [
-      'test1@example.com',
-      'test2@example.com',
-    ]
-    cc_list = [
-      email
-    ]
-
-    # メール送信クラス
-    message = EmailMessage(subject=subject, 
-                           body=message, 
-                           from_email=from_email,
-                           to=to_list,
-                           cc=cc_list,
-              )
-
-    # 送信
-    message.send()
 ```
 
 
