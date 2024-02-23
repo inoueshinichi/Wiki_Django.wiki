@@ -37,7 +37,7 @@ class Book(models.Model):
 + 対応するカラムの型はDBの種類によって異なる
 
 | Fieldクラス | SQLite3のカラム型 | MySQLのカラム型 | PostgreSQLのカラム型 | SQLServerのカラム型 | OracleDBのカラム型 | 意味 |
-| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | BooleanField | bool | - | - | - | - | bool型 |
 | CharField | varchar(n) | - | - | - | - | 固定長文字列 |
 | TextField | text | - | - | - | - | 可変長文字列 |
