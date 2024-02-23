@@ -132,7 +132,7 @@ class BookStock(models.Model):
  | id: int         |--------------------------->| id: int            |
  | quantity: int   |                            | title: varchar(255)|
  | book_id: bigint |
- ref id of book : book_id                       ref book_stock : book_stock
+ ref id of book : book_id                       ref book_stock : book_stock or OneToOneFieldのrelated_name
  ref book : book
 ```
 
@@ -165,7 +165,7 @@ class Book(models.Model):
      | id: int              | publisher_id:id | id: int            |
      | title: varchar(255)  |---------------->| name: varchar(255) |
      | publisher_id: bigint |
-     ref id of publisher : publisher_id       ref book : book_set or ForeignKeyのrelated_name
+     ref primary-id of publisher : publisher_id       ref book : book_set or ForeignKeyのrelated_name
      ref publisher : publisher                
 
 ```
