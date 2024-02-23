@@ -16,8 +16,9 @@
 + デメリット : 再利用しにくい
 
 ### クラスベースビュー
-+ メリット : 再利用しやすい. 継承できる便利クラスがある
-+ デメリット : コードの可読性が落ちる
++ メリット : 再利用しやすい. 継承できる便利クラスがある. Mixinクラスが数多くある.
++ デメリット : コードの可読性が落ちる. 汎用ビューの種類に応じてオーバライドできる変数やメソッドが異なる.
++ オーバーライド一覧を提示してくれるサイト : CCBV : https://ccbv.co.uk/
 
 #### 汎用ビュー
 
@@ -29,13 +30,20 @@
 | django.views.generic.base | RedirectView | リダイレクト特化 |
 
 ##### 汎用ビュー
-
 | モジュール | クラス名 | 用途 |
 | :-- | :-- | :-- |
-| django.views.generic.list | ListView | リスト表示特化 |
-| django.views.generic.detail | DetailView | - |
-| django.views.generic.edit | FormView | フォーム特化 |
+| django.views.generic.list | ListView | モデルオブジェクトの一覧表示に特化 |
+| django.views.generic.detail | DetailView | モデルオブジェクトの詳細表示に特化 |
+| django.views.generic.edit | FormView | フォーム利用に特化 |
+| django.views.generic.edit | CreateView | モデルオブジェクトの登録に特化 |
+| django.views.generic.edit | UpdateView | モデルオブジェクトの更新に特化 |
+| django.views.generic.edit | DeleteView | モデルオブジェクトの削除に特化 |
 | django.views.generic.dates | ArchiveIndexView | アーカイブ特化 |
 
 ##### 認証系ビュー
+| モジュール | クラス名 | 用途 |
+| :-- | :-- | :-- |
+| django.contrib.auth.views | LoginView | ログイン機能特化 |
+
+
 
