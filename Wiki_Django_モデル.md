@@ -91,6 +91,14 @@ class Book(models.Model):
 ### 多対一と外部キー
 + 「一」側のテーブルの主キーを参照する外部キーを「多」側のテーブルに設ける.
 
+```
+ | primary_key     |  Relation  | primary_key (A) |
+ |-----------------|[Many] [One]|-----------------|
+ | foreign_key (A) |----------->| ...             |
+ | ...             |            | ...             |
+ | ...             |            | ...             |
+```
+
 ### OneToOneFieldの定義
 + django.db.models.fields.related.OneToOneFieldをどちらか一方のモデルに持たせる
 
