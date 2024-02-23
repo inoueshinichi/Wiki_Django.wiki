@@ -131,8 +131,9 @@ class BookStock(models.Model):
  |-----------------|  book_id:id(primary_key)   |--------------------|
  | id: int         |--------------------------->| id: int            |
  | quantity: int   |                            | title: varchar(255)|
- | book_id: bigint |                            
-
+ | book_id: bigint |
+ ref id of book : book_id                       ref book_stock : book_stock
+ ref book : book
 ```
 
 ## ForeignKeyの定義
@@ -156,6 +157,17 @@ class Book(models.Model):
 
   title = models.CharField(verbose_name='タイトル', max_length=255)
   publisher = models.ForeignKey(Publisher, verbose_name='出版社', on_delete=models.PROTECT)
+```
+
+```
+     | book                 |                 | publisher          |
+     |----------------------|[Many]      [One]|--------------------|
+     | id: int              | publisher_id:id | id: int            |
+     | title: varchar(255)  |---------------->| name: varchar(255) |
+     | publisher_id: bigint |
+     ref id of publisher : publisher_id       ref book : book_set or ForeignKeyのrelated_name
+     ref publisher : publisher                
+
 ```
 
 ### 関連先のオブジェクトが削除された際の自信のオブジェクトの挙動を設定
