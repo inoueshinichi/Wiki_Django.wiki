@@ -8,6 +8,30 @@
 ## サーバ起動
 + `$ python manage.py runserver [port: default=8080]`
 
+## プロジェクト作成
++ `$ django-admin startproject {project_name=config} [{dirpath}=.]`
+
+### 自動生成ファイル
++ manage.py
++ config/asgi.py
++ config/settings.py
++ config/urls.py
++ config/wsgi.py
+
+## アプリケーション作成
++ `$ django-admin startup {app_name}`
+
+### 手動生成ファイル
++ {app_name}/admin.py
++ {app_name}/apps.py
++ {app_name}/migration/
++ {app_name}/models.py
++ {app_name}/tests.py
++ {app_name}/views.py
++ {app_name}/urls.py
++ {app_name}/forms.py
++ {app_name}/middlewares.py
+
 ## DB関連
 
 ### マイグレーション作成
