@@ -109,8 +109,18 @@ class InquiryView(generic.FormView):
     ]
     cc_list = [
       email
-    
+    ]
 
+    # メール送信クラス
+    message = EmailMessage(subject=subject, 
+                           body=message, 
+                           from_email=from_email,
+                           to=to_list,
+                           cc=cc_list,
+              )
+
+    # 送信
+    message.send()
 ```
 
 
