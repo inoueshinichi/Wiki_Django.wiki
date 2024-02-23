@@ -85,6 +85,39 @@ class Book(models.Model):
 | 多対多 | ManyToManyField |
 
 
+### OneToOneFieldの定義
++ django.db.models.fields.related.OneToOneFieldをどちらか一方のモデルに持たせる
+
+```
+// shop/models.py
+
+from django.db import models
+
+class Book(models.Model):
+  # 本モデル
+  class Meta:
+    db_table = 'book'
+  
+  title = models.CharField(verborse_name='タイトル', max_length=255)
 
 
+class BookStock(models.Model):
+  # 本の在庫モデル
+  class Meta:
+    db_table = 'book_stock'
+
+  book = models.OneToOneField(Book, verbose_name='本', on_delete=models.CASCADE)
+  
+  quantity = models.IntegerField(verbose_name='在庫数', default=0)
+```
++ OneToOneFieldのフィールドを定義した側のモデルオブジェクトには, 関連先のモデルオブジェクトの主キーを扱うための`<OneToOneFieldのフィールド名>_id`属性が自動付与される
+
+```
+ |   book_stock    |                            | book               |
+ |-----------------|  book_id:id(primary_key)   |--------------------|
+ | id: int         |--------------------------->| id: int            |
+ | quantity: int   |                            | title: varchar(255)|
+ | book_id: bigint |                            
+
+```
 
