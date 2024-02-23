@@ -43,11 +43,24 @@ class Book(models.Model):
 | TextField | text | - | text | - | - | 可変長文字列 |
 | EmailField | varchar(254) | - | - | - | - | メールアドレス |
 | IntegerField | integer | - | - | - | - | 整数型 |
-| PositiveIntegerField | - | integer | - | - | 符号なし整数型 |
+| PositiveIntegerField | integer | - | - | - | 符号なし整数型 |
 | FloatField | - | - | double precision | - | - | 浮動小数点型
 | DateField | date | - | date | - | - | datetime.date型 |
 | DateTimeField | datetime | - | timestamp with time zone | - | - | datetime型 |
 | FileField | varchar(100) | - | - | - | - | メディアファイル |
+
+### 全フィールドクラスで使える代表的なオプション
+
+| オプション名 | 用途 |
+| :-- | :-- |
+| null | DBのNULL可否 |
+| blank | フォームフィールドのブランク可否 |
+| choices | フォームの選択肢を設定 |
+| default | DBのデフォルト値を設定 |
+| unique | DBの主キー制約 |
+| verbose_name | フィールド名 |
+| validators | バリデータを設定 |
+
 
 
 
