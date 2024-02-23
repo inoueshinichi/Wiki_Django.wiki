@@ -39,12 +39,14 @@ class Book(models.Model):
 | Fieldクラス | SQLite3のカラム型 | MySQLのカラム型 | PostgreSQLのカラム型 | SQLServerのカラム型 | OracleDBのカラム型 | 意味 |
 | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
 | BooleanField | bool | - | - | - | - | bool型 |
-| CharField | varchar(n) | - | - | - | - | 固定長文字列 |
-| TextField | text | - | - | - | - | 可変長文字列 |
+| CharField | varchar(n) | - | varchar(n) | - | - | 固定長文字列 |
+| TextField | text | - | text | - | - | 可変長文字列 |
 | EmailField | varchar(254) | - | - | - | - | メールアドレス |
-| IntegerField | integer | - | - | - | - | int型 |
-| DateField | date | - | - | - | - | datetime.date型 |
-| DateTimeField | datetime | - | - | - | - | datetime型 |
+| IntegerField | integer | - | - | - | - | 整数型 |
+| PositiveIntegerField | - | integer | - | - | 符号なし整数型 |
+| FloatField | - | - | double precision | - | - | 浮動小数点型
+| DateField | date | - | date | - | - | datetime.date型 |
+| DateTimeField | datetime | - | timestamp with time zone | - | - | datetime型 |
 | FileField | varchar(100) | - | - | - | - | メディアファイル |
 
 
