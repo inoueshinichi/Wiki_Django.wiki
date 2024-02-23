@@ -84,6 +84,12 @@ class Book(models.Model):
 | 多対一 | ForeignKey |
 | 多対多 | ManyToManyField |
 
+### 多対一と多対多の見分け方
++ 一方から見たときに相手を「同時に2つ以上」紐づけることができるかどうかで相手が「多」か否かが決まる.
++ 双方の立場から上記を行う.
+
+### 多対一と外部キー
++ 「一」側のテーブルの主キーを参照する外部キーを「多」側のテーブルに設ける.
 
 ### OneToOneFieldの定義
 + django.db.models.fields.related.OneToOneFieldをどちらか一方のモデルに持たせる
@@ -121,3 +127,5 @@ class BookStock(models.Model):
 
 ```
 
+## ForeignKeyの定義
++ 
