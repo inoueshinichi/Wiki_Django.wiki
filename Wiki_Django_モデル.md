@@ -49,7 +49,10 @@ class Book(models.Model):
 | DateTimeField | datetime | - | timestamp with time zone | - | - | datetime型 |
 | FileField | varchar(100) | - | - | - | - | メディアファイル |
 
-### 全フィールドクラスで使える代表的なオプション
+### フィールドクラスで使える代表的なオプション
++ DB制約
++ ModelFormを利用したときの画面上の表示名
++ バリデーションを定義
 
 | オプション名 | 用途 |
 | :-- | :-- |
@@ -57,9 +60,30 @@ class Book(models.Model):
 | blank | フォームフィールドのブランク可否 |
 | choices | フォームの選択肢を設定 |
 | default | DBのデフォルト値を設定 |
-| unique | DBの主キー制約 |
+| unique | DBのユニーク制約 |
 | verbose_name | フィールド名 |
-| validators | バリデータを設定 |
+| validators | 文字種チェックなどのバリデーションを設定 |
+| db_index | DBのインデックスを設定可否 |
+| primary_key | 主キー |
+| max_length | 文字列の最大文字列 |
+| error_message | バリデーションNGの場合のエラーメッセージ |
+| on_delete | 関連先のモデルオブジェクトが削除された際の挙動を規程 |
++ モデルにprimary_key=Trueのフィールドが定義されていない場合, [id]という名前のBigAutoField(レコードが登録されるたびに1からインクリメントされるフィールド)が暗黙的に主キーとなる
++ 複合キーを主キーにできない (Meta.constraintsにUniqueConstraintを指定するなどして代替可能)
++ 他テーブルへの1対1, 多対1, 多対多のリレーションも定義可能.
++ __str__メソッドで管理サイトの一覧画面やDjangoシェルなどに表示される文字列を定義する
+
+## カラムのリレーション定義
++ 一対一
++ 多対一
++ 多対多
+
+| リレーション定義 | Djangoのモデル定義 |
+| :-- | :-- |
+| 一対一 | OneToOneField |
+| 多対一 | ForeignKey |
+| 多対多 | ManyToManyField |
+
 
 
 
