@@ -157,3 +157,13 @@ class Book(models.Model):
   title = models.CharField(verbose_name='タイトル', max_length=255)
   publisher = models.ForeignKey(Publisher, verbose_name='出版社', on_delete=models.PROTECT)
 ```
+
+### 関連先のオブジェクトが削除された際の自信のオブジェクトの挙動を設定
+
+| 設定値 | 説明 |
+| :-- | :-- |
+| django.db.models.CASCADE | 自身のレコードも削除される |
+| django.db.models.PROTECT | 自身のレコードは削除されない |
+| django.db.models.SET_NULL | このフィールドがnullに設定される if null is true |
+| django.db.models.SET_DEFAULT | このフィールドがdefaultに設定される if default is true |
+
