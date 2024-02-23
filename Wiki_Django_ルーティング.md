@@ -87,5 +87,35 @@ class InquiryView(generic.FormView):
     return super().form_valid(form)
 ```
 
+## urlpatternsへのパスの指定方法
++ 指定方法は2種類ある
+1. パスコンバータを使った書き方 -> django.urls.conf.path関数を用いてマッピングを行っている
+2. 正規表現を使った書き方 -> django.urls.conf.re_path関数を用いてマッピングを行っている
+
+```
+urlspattern = [
+  path("ここ!", views.{your_class_view}.as_views(), name="{view_html_name}"), # ビューに対応するhtmlファイルの名前
+]
+```
+
+### パスコンバータを使ったURLパターン
++ {your_project}/{your_app}/urls.py
++ `int`, `str`, `path`, `slug`, `uuid`の5種類のコンバータを使う
++ 指定方法: `<パスコンバータ:変数名>`
++ パスコンバータ部分を省略すると`str`が適用される
+
+| パスコンバータ | 意味 | 等価な正規表現の例 |
+| :-- | :-- | :-- |
+| int | 0または正の整数にマッチ | [0-9]+ |
+| str | 空でない文字列にマッチ(ただし,「/」を除く) | [^/]+ |
+| path | 空でない文字列にマッチ(ただし,「/」を含む) | .+ |
+| slug | 半角英数字・ハイフン・アンダースコアのみで構成された文字列にマッチ(Laten1?) | [a-zA-Z0-9-_]+ |
+| uuid | UUID型(8桁-4桁-4桁-4桁-12桁の16進数値)にマッチ | [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} |
+
+
+
+
+
+ 
 
 
