@@ -6,8 +6,11 @@
 + 
 + 
 
-
 ## ルーティング
+
+### URLディスパッチャの実態
++ django.core.handlers.wsgi.WSGIHandler
++ django.core.handlers.asgi.ASGIHandler
 
 ### プロジェクトからアプリへのルーティング
 + プロジェクトフォルダの`urls.py`に下記を追加
