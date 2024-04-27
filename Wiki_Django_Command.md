@@ -18,8 +18,15 @@
 + config/urls.py
 + config/wsgi.py
 
-## アプリケーション作成
-+ `$ django-admin startup {app_name}`
+## プロジェクト作成
++ `$ django-admin startproject {app_name} --settings {django_settings_module}`
+
+### Djangoアプリの起動に必要なパス
++ PYTHONPATH
++ DJANGO_SETTINGS_MODULE
+
+## アプリ作成
++ `$ python3 manage.py startup config .`
 
 ### 手動生成ファイル
 + {app_name}/admin.py
@@ -31,6 +38,10 @@
 + {app_name}/urls.py
 + {app_name}/forms.py
 + {app_name}/middlewares.py
+
+## カスタムコマンドの作成
++ django.core.management.base.BaseCommandクラスを継承した管理コマンドを作成する.
++ 各アプリディレクトリのmanagement/commands/にモジュールを配置する.
 
 ## DB関連
 
