@@ -8,6 +8,12 @@
 
 ## ルーティング
 
+### ルートURLConf
+```
+/config/settings.py
+ROOT_URLCONF = `config.urls`
+```
+
 ### URLディスパッチャの実態
 + django.core.handlers.wsgi.WSGIHandler
 + django.core.handlers.asgi.ASGIHandler
@@ -29,6 +35,7 @@ urlspattern = [
   path("/accounts", include("allauth.urls"), # アカウント認証用アプリ
 ]
 ```
++ リクセストされたURLにマッチするURLパターンが複数存在する場合, urlpatternsのリストの先頭に近いほうのviewが呼び出される.
 
 ### アプリからビューへのルーティング
 + アプリフォルダに`urls.py`を作成
@@ -115,9 +122,16 @@ urlspattern = [
 | slug | 半角英数字・ハイフン・アンダースコアのみで構成された文字列にマッチ(Laten1?) | [a-zA-Z0-9-_]+ |
 | uuid | UUID型(8桁-4桁-4桁-4桁-12桁の16進数値)にマッチ | [0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12} |
 
+## 正規表現を使ったURLパターン
+```
+from django.urls import re_path
 
+urlpatterns = [
+  re_path(r'^shop/(?P<book_id>¥d+)/$', shop_views.detail, name='shop_detail'),
+]
 
-
+## (?P<グループ名>パターン)
+```
 
  
 
