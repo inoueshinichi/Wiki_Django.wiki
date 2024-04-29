@@ -111,4 +111,43 @@ class IndexView(TemplateView):
 + django.contrib.auth.logout()
 + サーバセッションがクリアされ, リクエストのuser属性にAnonymouseUserオブジェクトがセットされる.
 
+## LoginView/LogoutView
++ django.contrib.auth.views.LoginView
++ django.contrib.auth.views.LogoutView
+
+```
+// e.g. accounts/views.py
+
+from django.contrib.auth import view as auth_views
+
+class LoginView(auth_views.LoginView):
+  template_name='accounts/login.html'
+
+```
+
+### セッション管理に関する専用変数
+| 項目 | 内容 |
+| :-- | :-- |
+| LOGIN_URL | ログインページのURL |
+| LOGIN_REDIRECTED_URL | ログイン後のリダイレクト先 |
+| LOGOUT_REDIRECT_URL | ログアウト後のリダイレクト先 |
+
+## LoginRequiredMixinクラスによるセッション管理の注入
+```
+django.contrib.auth.mixins import LoginRequiredMixin
+
+class YourCustomView(TemplateView, LoginRequiredMixin):
+  template_name = "your/path/to/index.html"
+
+  def __init__(self, *args, **kwargs):
+    super().__init__(*args, **kwargs)
+
+  ...
+```
++ 未ログインのユーザーがアクセスしようとした時に何かしらのペナルティを課すMixin(便利)
++ 未ログインユーザーがログイン: LOGINURLに自動リダイレクトする.
++ or raise_exception: Trueで, 403.htmlを返す.
+
+
+
 
