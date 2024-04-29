@@ -72,5 +72,43 @@
 | get | GETメソッド | - |
 | post | POSTメソッド | - |
 
+## 基本汎用ビューの例
++ TemplateViewクラスのオーバーライドメソッド
+```
+from django.contrib.auth import get_user.model
+from django.views.generics import TemplateView
+User get_user_model()
+
+class IndexView(TemplateView):
+  template_name = 'accounts/index.html'
+
+  def get_context_data(self, **kwargs):
+    context = super().get_context_data(**kwargs)
+    # テンプレートにわたすコンテキストに「user_count」という変数を追加する
+    context['user_count'] = user.objects.count()
+    return context
+```
+
+## ログイン/ログアウト
++ ユーザー認証の方法は様々
++ アクセストークンの作成: django.contrib.auth.authenticate()
+
+### セッション管理
++ アクセストークンの受信: django.contrib.auth.login()
++ セッションID(許可トークン)をDBに保存してセッションを確立する
++ SessionMiddlewareによってブラウザのCookieのsessionidにセッションIDを保存することでセッションを維持する
++ Cookieをクライアントに提供することで, ログイン可能となる
+
+### ログイン後の処理手順
++ AuthenticationMiddlewareにより、リクエスト毎にCookieからセッションIDを取得.
++ セッションIDを素にセッションDBからユーザーログイン情報を取り出して, Userオブジェクトを取得する.
++ 内部的にuser属性がリクエストオブジェクトに設定される(ミドルウェアレベル)
++ ログインされていない場合, リクエストオブジェクト内にはUserオブジェクトの代わりにAnonymouseUserオブジェクトが設定される.
++ ログイン状態は, request.is_authenticated(bool)で判断する.
++ Userは常にTrue. AnonymousUserは常にFalse.
+
+### ログアウト処理
++ django.contrib.auth.logout()
++ サーバセッションがクリアされ, リクエストのuser属性にAnonymouseUserオブジェクトがセットされる.
 
 
