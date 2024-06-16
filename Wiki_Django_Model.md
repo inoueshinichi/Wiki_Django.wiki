@@ -123,6 +123,13 @@ user.set_password(form.cleaned_data['password'])
 user.save()
 ```
 
+### 2. 更新
+```
+user = User.objects.get(pk=request.user.id)
+form = ProfileForm(request.POST, instance=user)
+form.save()
+```
+
 ## 汎用のモデルの作成
 + django.db.models.Modelクラスを継承する
 + モデル=DBのテーブル
