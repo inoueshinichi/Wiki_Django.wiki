@@ -43,3 +43,23 @@ def set_cookie(
 )
 ```
 
+### expiresのルール
++ 文字列(正しい日付フォーマットが必要)
++ Naiveなdatetime.datetimeオブジェクト(UTC)
++ Awareなdatetime.datetimeオブジェクト(いずれかのタイムゾーン)
++ もしdatetime.datetimeオブジェクトであれば, max_ageを計算する
++ Naive・・・タイムゾーンを持たないdatetime
++ Aware・・・Naive以外のdatetime
+
+## クライアントサイド(JS)でCookieを参照する方法
++ DOMの仕様にあるのでdocumentオブジェクトから取得する
+```
+<script>
+  let cookies = document.cookies.split(';')
+  for (const item of cookies) {
+    const kv = item.split('=')
+    key = kv[0]
+    value = kv[1]
+  }
+</document>
+```
