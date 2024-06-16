@@ -61,5 +61,5 @@ def set_cookie(
     key = kv[0]
     value = kv[1]
   }
-</document>
+</script>
 ```
