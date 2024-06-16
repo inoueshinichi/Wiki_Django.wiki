@@ -16,17 +16,33 @@
 4. OK -> cleaned_dataに検証済みデータを格納, NG -> _errorsにエラー内容を格納
 5. テンプレート(システム)にFormオブジェクトを渡すことで, htmlからFormオブジェクトに関連した変数を参照できる(SSR用)
 
-## Djangoが事前に用意しているフォーム
+## Djangoが事前に用意しているForm
 | 用途 | モジュール |
 | :-- | :-- |
 | ログイン用フォーム | django.contrib.auth.forms.AuthenticationForm |
 | 登録用フォーム | django.auth.forms.UserCreationForm |
 
+## Form用のフィールド
+| Fieldクラス | 適用されるWidget | Form項目 |
+| :-- | :-- | :-- |
+| CharField | TextInput | テキストフィールド |
+| IntegerField | NumberInput | 数値 "number" |
+| EmailField | EmailInput | メールアドレス "email" |
+| BooleanField | CheckBoxInput | チェックボックス |
+| ChoiceField | Select | セレクトボックス |
+| DateField | DateInput | テキストフィールド |
+| TimeField | TimeInput | テキストフィールド |
+| DateTimeField | DateTimeInput | テキストフィールド |
+| FileField | ClearableFileInput | ファイル選択フィールド |
++ 検証ルールは, Wiki_Django_Modelを参照.
++ Formステージによる検証エラーの場合, django.forms.validationErrorをraiseすることで,
++ フォームオブジェクト内部の変数(_errors)にメッセージを追加することができる.
++ Formステージの検証を通過した場合, フォームオブジェクト内部の変数(cleaned_data)に値がはいる.
 
 ## FormViewと連携するFormに対応する
 
 ```
-// {your_project}/{app}/forms.py
+// your/app/form.py
 
 from django import forms
 
