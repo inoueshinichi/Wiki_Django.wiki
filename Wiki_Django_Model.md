@@ -84,8 +84,27 @@ class RegisterForm(models.ModelForm):
 3. モデルに定義されたバリデーション
 + 上記の3つを合格した値は, cleaned_dataに格納される
 
+#### validate_unique()メソッド
++ 実行可否フラグ: _validate_unique = True
++ ModelFormクラスの基底クラスであるdjango.forms.models.BaseModelFormクラスのclean()メソッドが, 上記の実行可否フラグをTrueにする.
+```
+// 基底クラス
+class BaseModelForm(...):
+    ....
+    def clean(self):
+        self._validate_unique = True
+        return self.cleaned_date
 
+// 間にModelFormクラスがある...
 
+// 実装クラス
+class RegisterForm(forms.ModelForms):
+    ....
+    def clean(self):
+        super().clean() # ← ここ! BaseModelFormクラスのclean()メソッドが実行される
+        # 下記に様々なバリデーションが実行される.
+        ....
+```
 
 ## 汎用のモデルの作成
 + django.db.models.Modelクラスを継承する
