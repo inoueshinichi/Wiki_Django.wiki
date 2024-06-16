@@ -68,7 +68,7 @@ class RegisterForm(models.ModelForm):
 ・フォームに定義されたバリデーション
 ・下記, 1,2を違反した場合, [_errors]にジャンプ
 1. [clear_<フィールド名>()]
-2. [clear()]
+2. [clear()] -> 検証違反の場合, ValidationErrorを_errorsに追加する
 =============================
              ↓
 =============================
@@ -83,6 +83,8 @@ class RegisterForm(models.ModelForm):
 2. フォームに定義されたバリデーション
 3. モデルに定義されたバリデーション
 + 上記の3つを合格した値は, cleaned_dataに格納される
++ cleaned_data: dict型
++ _errors: list型
 
 #### validate_unique()メソッド
 + 実行可否フラグ: _validate_unique = True
