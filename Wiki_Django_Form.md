@@ -1,12 +1,21 @@
-# フォームの基本
-+
-+
+# Formの基本
++ 入力のバリデーションを行う(※メインの機能)
++ ユーザーの入力データを保持する (フロントエンドで代替可能)
++ テンプレートでHTMLのform要素の入力項目やエラーメッセージを出力する (フロントエンドで代替可能)
++ Formは必須でない. 認証系のスタンダードなフォームはDjangoが用意してくれている.
 
 ## 参考
 + 
 +
 
-## フォームビューに対応するフォーム
+## Djangoが事前に用意しているフォーム
+| 用途 | モジュール |
+| :-- | :-- |
+| ログイン用フォーム | django.contrib.auth.forms.AuthenticationForm |
+| 登録用フォーム | django.auth.forms.UserCreationForm |
+
+
+## FormViewと連携するFormに対応する
 
 ```
 // {your_project}/{app}/forms.py
