@@ -106,6 +106,23 @@ class RegisterForm(forms.ModelForms):
         ....
 ```
 
+## ビューからModelFormを利用する方法
++ 1と2で異なる
+1. 新規登録
+2. 更新
+
+### 1. 新規登録
++ POSTで送信されてきたパラメータ以外の値が必要な場合, ModelFormからFormを取り出してその値をsave()する必要がある
+```
+form = RegisterForm(request.POST)
+if form.is_valid():
+    user = form.save()
+
+user = form.save(commit=False)
+user.set_password(form.cleaned_data['password'])
+user.save()
+```
+
 ## 汎用のモデルの作成
 + django.db.models.Modelクラスを継承する
 + モデル=DBのテーブル
