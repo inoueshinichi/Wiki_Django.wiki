@@ -1,5 +1,6 @@
-# モデルの基本
-+ Django ORM 機能　
+# DjangoのModelの基本
++ アプリケーションのロジックを記述するところ
++ ORM機能を持つ　
 + DBのTable <-> モデル
 + TableのColumn <-> モデルクラス内部のクラス名
 + INSERT/UPDATE/DELETEなどのSQL文を一切書かない
@@ -12,7 +13,7 @@
 +
 
 
-## モデルクラス
+## モデルクラスの作成方法
 + django.db.models.Modelクラスを継承する必要がある
 
 ```
