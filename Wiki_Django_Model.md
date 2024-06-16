@@ -23,7 +23,7 @@
 + モデルの登録や更新を行う用途に使う
 
 ```
-# ModelFormを利用したユーザー登録画面のフォームクラス
+## ModelFormを利用したユーザー登録画面のフォームクラス
 from django.forms import models
 from django.contrib.auth import get_user_model
 
@@ -47,8 +47,49 @@ class RegisterForm(models.ModelForm):
         self.fields['email'].widget.attrs = { 'placeholder': 'メールアドレス' }
 ```
 
+### ModelFormのバリデーションの流れ
++ バリデーションのトリガーは, `is_valid()`
+1. フィールドのバリデーション
+2. フォームのバリデーション
+3. モデルのバリデーション(ユニーク制約などDB関連)
+
+```
+        [is_valid()]
+             ↓
+=============================
+・フィールドに定義されたバリデーション
+・下記, 1,2,3を違反していた場合, [_errors]にジャンプ
+1. [to_python()]
+2. [validate()]
+3. [run_validators()]
+=============================
+             ↓
+=============================
+・フォームに定義されたバリデーション
+・下記, 1,2を違反した場合, [_errors]にジャンプ
+1. [clear_<フィールド名>()]
+2. [clear()]
+=============================
+             ↓
+=============================
+・モデルに定義されたバリデーション
+・下記, 1,2,3を違反した場合, [_errors]にジャンプ
+1. [clear_fields()]
+2. [clear()]
+3. [validate_unique()]
+=============================
+```
+1. フィールドに定義されたバリデーション
+2. フォームに定義されたバリデーション
+3. モデルに定義されたバリデーション
++ 上記の3つを合格した値は, cleaned_dataに格納される
+
+
+
+
 ## 汎用のモデルの作成
-+ django.db.models.Modelクラスを継承する必要がある
++ django.db.models.Modelクラスを継承する
++ モデル=DBのテーブル
 
 ```
 from django.db import models
