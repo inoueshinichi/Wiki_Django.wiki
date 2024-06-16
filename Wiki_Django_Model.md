@@ -7,13 +7,47 @@
 + ORMが内部でDBの種差を吸収してくれる
 + CREATE文やALTER文を書かずにモデル定義からテーブルを作成・変更する(マイグレーション機能)
 + Djangoを使った開発では, 「モデル作成」→「テーブル作成」の流れになる(通常とは逆)
++ Webサイトに掲載するフォームとModelの関連性が高い場合, `ModelForm`クラスを使う.
 
 ## 参考
 +
 +
 
+## フォーム連携に特化したモデルの作成
++ 下記1,2を用いる
++ フォーム: django.forms.Form
++ モデル: django.forms.models.ModelForm
++ ModelFormを継承したフォームは, 利用するモデルクラスとフィールド名をMetaクラス属性に定義する
++ Metaクラス属性に定義したフィールドを参照してフォームフィールドへの変換が行われる
++ モデルに定義したフィールドのうち, いくつかが画面入力の項目と一致する
++ モデルの登録や更新を行う用途に使う
 
-## モデルクラスの作成方法
+```
+# ModelFormを利用したユーザー登録画面のフォームクラス
+from django.forms import models
+from django.contrib.auth import get_user_model
+
+user = get_user_model()
+
+class RegisterForm(models.ModelForm):
+    class Meta:
+        model = User
+        fields = ('username', 'email', 'password')
+        widgets = { 'password': forms.PasswordInput(attr={ 'placeholder': 'パスワード' })
+    
+    password_2 = forms.CharField(
+        label='確認用パスワード',
+        required=True,
+        widget=forms.PasswordInput(attr={ 'placeholder': '確認用パスワード' })
+    
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['username'].widget.attrs = { 'placeholder': 'ユーザー名' }
+        self.fields['email'].required = True
+        self.fields['email'].widget.attrs = { 'placeholder': 'メールアドレス' }
+```
+
+## 汎用のモデルの作成
 + django.db.models.Modelクラスを継承する必要がある
 
 ```
