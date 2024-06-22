@@ -103,3 +103,33 @@ class InquiryForm(forms.Form):
     # 送信
     message.send()
 ```
+
+## 既存の準備された検証用Formを用いたバリデーション
++ viewで行う
+```
+app/view.py
+
+// リクエストオブジェクトからPOSTリクエストによる
+// ユーザー入力を受け取って既存フォームを用いて
+// バリデーションを簡略化する
+
+// 簡略化前
+username: Optional[str] = request.POST.get('username')
+password: Optional[str] = request.POST.get('password')
+
+// 簡略化後 (上手に既存フォームの機能を活用する)
+form = LoginForm(request.POST)
+is_valid: bool = form.is_valid() # 検証トリガー
+
+if is_valid:
+    pass # Use valid data
+else:
+    # NGパターン: 例 再度ログイン画面を送る
+    return TemplateResponse(
+               request,
+               'accounts/login.html',
+               { 'form': form },
+            )
+
+
+```
