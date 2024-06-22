@@ -107,7 +107,7 @@ class InquiryForm(forms.Form):
 ## 既存の準備された検証用Formを用いたバリデーション
 + viewで行う
 ```
-app/view.py
+// app/view.py
 
 // リクエストオブジェクトからPOSTリクエストによる
 // ユーザー入力を受け取って既存フォームを用いて
@@ -130,6 +130,19 @@ else:
                'accounts/login.html',
                { 'form': form },
             )
+```
 
+## テンプレートでFormの内容を参照する方法
++ `{{ form }}`とテンプレート内で変数表示するだけで、入力データがセットされた入力項目を全て出力できる.
++ フィールドの出力順序は, Formクラスでフィールド定義をした順番になる
++ `{{ form }}`は, cssスタイルなどの細かい装飾が施せないという欠点がある.
++ 開発時には, 簡易的にフォームオブジェクトをレンダリングする用途が最適.
+```
+e.g.
+
+<label for="id_username">ユーザー名:</label>
+<input type="text" name="username" maxlength="255" required id="id_username" />
+<label for="id_password">パスワード:</label>
+<input type="password" name="password" required id="id_password" />
 
 ```
