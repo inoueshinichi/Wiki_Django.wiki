@@ -140,9 +140,44 @@ else:
 ```
 e.g.
 
+// Bad Practice
 <label for="id_username">ユーザー名:</label>
 <input type="text" name="username" maxlength="255" required id="id_username" />
 <label for="id_password">パスワード:</label>
 <input type="password" name="password" required id="id_password" />
 
+// Best Practice
+{{ form }}
+...
+{% for field in form %}
+  <div>
+    {# --入力項目-- #}
+    {{ field }}
+    {% if field.errors %}
+      {% for error in field.errors %}
+        <div class="error-feedback">{{error}}</div>
+      {% endif %}
+    {% endif %}
+  </div>
+{% endfor %}
+
+{# --全体エラーメッセージ-- #}
+{% for non_field_error in form.non_field_errors %}
+  <div class="error_feedback">
+    {{ non_field_error }}
+  </div>
+{% endfor %}
+
+```
+
+## CSRF対策
++ `<form>`タグ内に`{% csrf_token %}`テンプレートを組み込む
++ 実態は`<input type='hidden' name="csrfmiddlewaretoken" value="ハッシュ値" />`
++ サーバ側からクライント側にハッシュ値を送っておいて, クライントから同じハッシュ値が届いたらOK. それ以外はNG
+```
+e.g.
+
+<form action="URL" method="POST">
+  {% csrf_token %}
+</form>
 ```
