@@ -18,9 +18,9 @@ print(response) # b'Hello World'
 ```
 
 ### プロパティ
-+ content : レスポンスボディをiteratorやbytes,文字列として指定
-+ content_type : Content-Typeを指定. 'text/plain', 'application/x-www-form-urlencoded', 'multipart/form-data'
-+ status : HTTPステータスコード
++ response.content : レスポンスボディをiteratorやbytes,文字列として指定
++ response.content_type : Content-Typeを指定. 'text/plain', 'application/x-www-form-urlencoded', 'multipart/form-data'
++ response.status : HTTPステータスコード
 
 ### ヘッダー制御
 ```
