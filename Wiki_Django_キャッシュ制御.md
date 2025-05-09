@@ -42,3 +42,16 @@ def get(self, request, *args, **kwargs):
 2. クライアントサイドは, この<ハッシュ値>を記録する.
 3. クライアントサイドは, 次回以降 `If-Modifled-Since : <ハッシュ値>`　をリクエストヘッダーに含めて送信.
 4. サーバーサイドは、現在のコンテンツのハッシュ値とIf-Modifled-Sinceのハッシュ値を比較して、サーバーコンテンツの最終更新ヘッダーの方が最新ならば、`200 OK`を返し、古ければ`304 Not Modifled`を返す。
+
+```
+from django.views.decorators.http import condition, etag, last_modefied
+
+def etag(etag_func):
+  return condition(etag_func=etag_func)
+
+
+def last_modifled(last_modified_func):
+  return condition(last_modifled_func=last_modified_func)
+
+
+```
