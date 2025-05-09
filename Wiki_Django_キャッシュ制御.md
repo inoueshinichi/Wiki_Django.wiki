@@ -7,12 +7,12 @@
 +
 
 
-## Last-Modifiedヘッダー / If-Modified-Sinceヘッダー
-1. Last-ModifiedヘッダーにHTTP-dateタイムスタンプ形式(Last-Modified: Mon, 22 Mar 2021 01:08:18 GMT)で最後にコンテンツが更新された日時を指定(サーバーサイド)
+## Last-Modified / If-Modified-Since
+1. サーバーサイドが, レスポンスヘッダーに`Last-Modified : <HTTP-dateタイムスタンプ形式>`を含めて最終更新日時を指定.
 2. クライアントサイドは, サーバーにアクセスした際のLast-Modifiedヘッダーを記憶する.
-3. 次回以降にIf-Modified-Since(Mon, 22 Mar 2021 01:08:18 GMT)をリクエストヘッダーに含めて送信.
+3. クライアントサイドは, リクエストヘッダーに`If-Modified-Since: <記録したHTTP-dateタイムスタンプ>`を含めてサーバーサイドに送信.
 4. サーバーサイドは、現在のコンテンツの最終更新日時とIf-Modified-Sinceヘッダーの日時を比較して、サーバーコンテンツの最終更新ヘッダーの方が最新ならば、`200 OK`を返し、古ければ`304 Not Modifled`を返す。
-
++ 
 + [クライアント] <-- (Last-Modified) -- [サーバー]
 + [クライアント] -- (If-Modifled) --> [サーバー] 
 
@@ -26,12 +26,19 @@ def last_modifled_func(request, id):
   except Model.DoseNotExist:
     return None # コンテンツが存在しなければNoneを返す
 
-  return model.updated_at
+  return model.updated_at # Last-Modified: Mon, 22 Mar 2021 01:08:18 GMT
 
 
 @condition(last_modifled_func=last_modifled_func)
 def get(self, request, *args, **kwargs):
   ...
 
-
 ```
+
+
+## ETag : <ハッシュ値> / If-None-Match : <ハッシュ値>
++ Last-Modifled / If-Modified-Since による日時でのキャッシュ制御には限界がある場合に使う.　処理の流れは同じ.
+1. サーバーサイドが、`ETag: <ハッシュ値>`　をレスポンスヘッダーに含めて、レスポンスを送信。
+2. クライアントサイドは, この<ハッシュ値>を記録する.
+3. クライアントサイドは, 次回以降 `If-Modifled-Since : <ハッシュ値>`　をリクエストヘッダーに含めて送信.
+4. サーバーサイドは、現在のコンテンツのハッシュ値とIf-Modifled-Sinceのハッシュ値を比較して、サーバーコンテンツの最終更新ヘッダーの方が最新ならば、`200 OK`を返し、古ければ`304 Not Modifled`を返す。
