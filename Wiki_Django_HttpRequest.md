@@ -4,13 +4,13 @@
 + 
 + 
 
-### オブジェクトの生成
+## 基本
 ```
 from django.http import HttpRequest
 request = HttpRequest()
 ```
 
-### メソッドの設定
+### プロパティ
 + request.method : `"GET"/"POST"/"PUT"/"DELETE"/"OPTION"/"PATCH"/"HEAD"`
 + request.headers : `HttpHeaders({'Content-Length': '12', ...})`
 + request.content_type : "application/json"/etc
@@ -18,4 +18,8 @@ request = HttpRequest()
 + request.body : リクエストボディ(バイナリ) `b'{"message": "Hello World"}'`
 + request.POST : x-www-form-urlencoded形式のリクエストボディ `QueryDict({'email': ['hello@example.com']`})`
 + request.FILES : multipart/form-data形式のリクエストボディ `MultiValueDict({'user': ['inoue'])`
+
+
+### メソッド
++ request.read() : file-likeオブジェクトを返す
 
