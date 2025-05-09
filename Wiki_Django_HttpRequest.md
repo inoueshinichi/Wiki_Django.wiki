@@ -12,3 +12,4 @@ request = HttpRequest()
 
 ### メソッドの設定
 + request.method = `"GET"/"POST"/"PUT"/"DELETE"/"OPTION"/"PATCH"/"HEAD"`
++ request.headers = `HttpHeaders({'Content-Length': '12', ...})`
