@@ -52,6 +52,11 @@ def etag(etag_func):
 
 def last_modifled(last_modified_func):
   return condition(last_modifled_func=last_modified_func)
-
-
 ```
+
+
+## Expiresヘッダー
++ Expires: <HTTP-date> ヘッダー
++ (Last-Modified / If-Modified-Since), (ETag / If-None-Match)より実装が簡単.
++ クライアントサイドが単純にExpiresヘッダーを読み込むだけ.
++ サーバーサイドは, `response['Expires'] = ...`と記述するだけ.
