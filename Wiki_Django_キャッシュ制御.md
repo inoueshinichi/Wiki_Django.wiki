@@ -10,3 +10,4 @@
 ## Last-Modifiedヘッダー / If-Modified-Sinceヘッダー
 + Last-Modified: Mon, 22 Mar 2021 01:08:18 GMT
 + Last-Modifiedヘッダーの値には, HTTP-dateタイムスタンプ形式で最後にコンテンツが更新された日時を指定します。
++ If-Modified-Since: Mon, 22 Mar 2021 01:08:18 GMT
