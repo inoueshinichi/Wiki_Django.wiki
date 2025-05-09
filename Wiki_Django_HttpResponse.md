@@ -46,3 +46,14 @@ print(response.cookies['foo']) # <Marsel foo=bar; expire=Fri, 10 May 2019 08:18:
 + expires: リソースの有効期限. "Wed, 21 Oct 2015 07:28:00 GMT"のような形式の文字列. または, Pythonのdatetimeオブジェクト準拠.
 + domain: クロスドメインクッキーを設定したい場合に、相手先のドメインを指定。
 + httponly: TrueでクライアントのJSからCookieを操作できないようにする。(セキュリティ上、重要)
+
+## レスポンスの種類
++ StreamingHttpResponse・・・チャンクデータ
++ FileResponse・・・Blobデータ
++ 
++ HttpResponseRedirect (302)
++ HttpResponseBadRequest (400)
++ HttpResponseForbidden (403)
++ HttpResponseNotFound (404)
++ HttpResponseNotAllowed (405)
++ HttpResponseServerError (500)
